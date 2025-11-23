@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>LigendRasing - Challenge Mode</title>
+<title>LigendRasing - Black Asphalt Edition</title>
 <style>
     body { margin: 0; overflow: hidden; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #000; touch-action: none; user-select: none; }
     canvas { display: block; }
@@ -13,39 +13,109 @@
         position: absolute; top: 0; left: 0; width: 100%; height: 100%;
         pointer-events: none; display: flex; flex-direction: column; justify-content: space-between;
     }
+
+    /* --- تصميم الشاشات الرقمية الجديد --- */
+    .digital-screen {
+        background-color: #000;
+        border: 4px solid #555;
+        border-radius: 6px;
+        padding: 8px 15px;
+        font-family: 'Courier New', Courier, monospace; /* خط ثابت العرض */
+        box-shadow: 0 0 0 2px #222, 0 5px 15px rgba(0,0,0,0.7);
+        margin-bottom: 10px;
+        pointer-events: auto;
+        text-align: center;
+        min-width: 100px;
+    }
+
     .hud-top {
         padding: 20px; display: flex; justify-content: space-between; align-items: flex-start;
-        font-weight: bold; z-index: 5;
+        z-index: 5;
     }
-    .info-box { color: #fff; font-size: 18px; background: rgba(0,0,0,0.6); padding: 5px 15px; border-radius: 20px; border: 1px solid #444; pointer-events: auto; margin-bottom: 5px;}
-    .rank-box { color: #ffcc00; border-color: #ffcc00; font-size: 22px; font-weight: 900; }
+
+    /* معلومات الرتبة والمسافة (شاشات صغيرة) */
+    .info-box { 
+        color: #00ff00; /* أخضر نيون */
+        font-size: 24px; 
+        font-weight: bold; 
+        text-shadow: 0 0 5px rgba(0, 255, 0, 0.7);
+        letter-spacing: 1px;
+    }
     
-    #speedometer {
-        position: absolute; top: 120px; left: 20px;
-        text-align: left; z-index: 5;
+    .rank-box { 
+        color: #ffcc00; /* أصفر ذهبي */
+        border-color: #886600;
+        text-shadow: 0 0 5px rgba(255, 204, 0, 0.7);
     }
-    html[dir="rtl"] #speedometer { left: 20px; right: auto; text-align: left; }
-    html[dir="ltr"] #speedometer { right: 20px; left: auto; text-align: right; }
+    
+    /* عداد السرعة (شاشة كبيرة) */
+    #speedometer {
+        position: absolute; top: 130px; left: 20px;
+        background: #000;
+        border: 6px solid #444;
+        border-radius: 10px;
+        padding: 10px 20px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.9);
+        z-index: 5;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-width: 160px;
+    }
+    
+    html[dir="rtl"] #speedometer { left: 20px; right: auto; }
+    html[dir="ltr"] #speedometer { right: 20px; left: auto; }
 
-    html[dir="ltr"] #voice-toggle-btn { left: 20px; right: auto; }
-    html[dir="rtl"] #voice-toggle-btn { right: 20px; left: auto; }
+    #speed-text { 
+        color: #ff3333; /* أحمر رقمي فاقع */
+        font-size: 70px; 
+        font-weight: 900; 
+        font-family: 'Courier New', Courier, monospace; 
+        display: block; 
+        line-height: 1;
+        text-shadow: 0 0 15px rgba(255, 51, 51, 0.8);
+        letter-spacing: 2px;
+    }
+    
+    #speed-label { 
+        color: #fff; 
+        font-size: 16px; 
+        font-family: sans-serif;
+        margin-top: 5px;
+        text-transform: uppercase;
+        opacity: 0.8;
+    }
 
-    #speed-text { color: #00ffcc; font-size: 45px; font-weight: bold; font-family: monospace; display: block; text-shadow: 0 0 10px rgba(0, 255, 204, 0.5); }
-    #speed-label { color: #aaa; font-size: 14px; }
+    /* --- نهاية التعديلات البصرية --- */
 
+    /* زر عين الكفيف */
+    .blind-eye-container {
+        margin: 20px 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
     #voice-toggle-btn {
-        position: absolute; top: 120px;
-        width: 50px; height: 50px;
-        background: rgba(0, 0, 0, 0.8);
-        border: 2px solid #00ffcc;
+        width: 70px; height: 70px;
+        background: radial-gradient(circle at 30% 30%, #555, #000);
+        border: 4px solid #ffffff;
         border-radius: 50%;
         color: white; font-size: 24px;
         display: flex; align-items: center; justify-content: center;
         cursor: pointer; pointer-events: auto; z-index: 10;
-        box-shadow: 0 0 15px rgba(0, 255, 204, 0.2);
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.3), inset 0 0 10px #000;
         transition: 0.3s;
+        overflow: hidden;
+        position: relative;
     }
-    #voice-toggle-btn.off { border-color: #555; color: #555; box-shadow: none; opacity: 0.7; }
+    #voice-toggle-btn::after {
+        content: ''; position: absolute; top: 10px; left: 10px;
+        width: 15px; height: 15px; background: rgba(255,255,255,0.4);
+        border-radius: 50%; filter: blur(2px);
+    }
+    #voice-toggle-btn.off { border-color: #555; opacity: 0.6; filter: grayscale(100%); box-shadow: none; }
+    .blind-label { font-size: 14px; color: #ccc; margin-top: 8px; }
 
     #overlay-screen {
         position: absolute; top: 0; left: 0; width: 100%; height: 100%;
@@ -71,7 +141,7 @@
     }
 
     h1 { font-size: 40px; margin: 0; color: #e74c3c; text-transform: uppercase; text-shadow: 0 0 20px #e74c3c; letter-spacing: 2px; }
-    .level-info { font-size: 18px; color: #ccc; margin: 20px 0; line-height: 1.6; background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px; width: 80%; max-width: 400px; }
+    .level-info { font-size: 18px; color: #ccc; margin: 10px 0; line-height: 1.6; background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px; width: 80%; max-width: 400px; }
     
     .btn-group { display: flex; gap: 15px; margin-top: 20px; flex-wrap: wrap; justify-content: center;}
     
@@ -115,18 +185,18 @@
 <div id="ui-layer">
     <div class="hud-top">
         <div>
-            <div class="info-box rank-box" id="rank-display">المركز: --</div>
-            <div class="info-box" id="level-display">المرحلة: 1</div>
+            <!-- تعديل الفئات هنا لتتناسب مع التصميم الجديد -->
+            <div class="digital-screen info-box rank-box" id="rank-display">P: --</div>
+            <div class="digital-screen info-box" id="level-display">LVL: 1</div>
         </div>
-        <div class="info-box" id="dist-display">0 KM</div>
+        <div class="digital-screen info-box" id="dist-display" style="color: #00ccff;">0 KM</div>
     </div>
     
+    <!-- تعديل هيكل عداد السرعة -->
     <div id="speedometer">
-        <span id="speed-text">0</span>
-        <span id="speed-label">KM/H</span>
+        <span id="speed-text">000</span>
+        <span id="speed-label">SPEED</span>
     </div>
-
-    <div id="voice-toggle-btn" onclick="toggleVoiceGuide()">👁️</div>
 
     <div id="countdown-screen">
         <div id="countdown-text">3</div>
@@ -148,6 +218,11 @@
     <h1>LigendRasing</h1>
     <div class="level-info" id="menu-info">Loading...</div>
     
+    <div class="blind-eye-container">
+        <div id="voice-toggle-btn" class="off" onclick="toggleVoiceGuide()"></div>
+        <span class="blind-label" id="blind-label-text">عين الكفيف (معطل)</span>
+    </div>
+
     <div class="btn-group">
         <button class="start-btn" id="btn-start" onclick="startRaceSequence()">بدء السباق</button>
     </div>
@@ -162,34 +237,46 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
 <script>
-    // ================= نظام اللغات =================
+    // ================= نظام اللغات (معدل ليناسب الشاشات الصغيرة) =================
     const translations = {
         ar: {
-            dir: "rtl", rank: "المركز: ", level: "المرحلة: ", start: "بدء السباق", next: "المرحلة التالية", retry: "إعادة المحاولة",
-            restart: "إعادة من البداية", loading: "جاري التحميل...", winTitle: "🏆 المرحلة مكتملة!", winMsg: "أحسنت! لقد تأهلت.",
-            perfectWin: "إنهاء مثالي! المركز الأول!",
-            loseTitle: "خسرت السباق", loseMsg: "لقد وصلت في المركز", tryAgain: "حاول مرة أخرى!", blindOn: "تم تفعيل عين الكفيف",
-            blindOff: "تم إيقاف المساعد", go: "انطلق!", crash: "اصطدام!", left: "سيارة يسار", right: "سيارة يمين",
-            front: "أمامك!", opponents: "الخصوم", dist: "المسافة", km: "كم", prepare: "في المرحلة الأولى يكفي المركز 2 للفوز!", boost: "طريق مختصر! تقدمت 100 متر!",
-            lvl1Goal: "الهدف: المركز 2 أو أفضل"
+            dir: "rtl", rank: "P:", level: "L:", start: "بدء السباق", next: "التالي", retry: "أعد",
+            restart: "إعادة", loading: "تحميل...", winTitle: "🏆 فوز!", winMsg: "تأهلت!",
+            perfectWin: "المركز 1! سرعة خيالية!", secondWin: "المركز 2! سرعة جيدة!",
+            loseTitle: "خسارة", loseMsg: "المركز", tryAgain: "مطلوب 1 أو 2", blindOn: "مفعل",
+            blindOff: "معطل", go: "انطلق!", crash: "اصطدام!", 
+            carLeft: "يسار", carRight: "يمين", carFront: "أمامك!",
+            obsLeft: "عائق يسار", obsRight: "عائق يمين", obsFront: "عائق!",
+            opponents: "الخصوم", dist: "المسافة", km: "KM", prepare: "المركز 1 = سرعة قصوى. المركز 2 = تأهل.", 
+            boost: "دفعة سرعة! +500م",
+            goal: "الهدف: 1 أو 2",
+            blindLabelOn: "عين الكفيف (مفعل)", blindLabelOff: "عين الكفيف (معطل)"
         },
         en: {
-            dir: "ltr", rank: "Rank: ", level: "Level: ", start: "Start Race", next: "Next Level", retry: "Try Again",
-            restart: "Restart Game", loading: "Loading...", winTitle: "🏆 Level Complete!", winMsg: "Great! You Qualified.",
-            perfectWin: "Perfect Finish! 1st Place!",
-            loseTitle: "Race Lost", loseMsg: "You finished at rank", tryAgain: "Try again!", blindOn: "Blind Eye activated",
-            blindOff: "Blind Eye deactivated", go: "GO!", crash: "Crash!", left: "Car Left", right: "Car Right",
-            front: "Watch out!", opponents: "Opponents", dist: "Distance", km: "KM", prepare: "Rank 2 or better required for Level 1!", boost: "Shortcut! +100m Ahead!",
-            lvl1Goal: "Goal: Top 2 Finish"
+            dir: "ltr", rank: "POS:", level: "LVL:", start: "Start", next: "Next", retry: "Retry",
+            restart: "Restart", loading: "Loading...", winTitle: "🏆 WIN!", winMsg: "Qualified!",
+            perfectWin: "1st! +40% Speed!", secondWin: "2nd! +20% Speed!",
+            loseTitle: "Lost", loseMsg: "Rank", tryAgain: "Top 2 needed.", blindOn: "Blind Mode ON",
+            blindOff: "Blind Mode OFF", go: "GO!", crash: "Crash!", 
+            carLeft: "Left", carRight: "Right", carFront: "Ahead!",
+            obsLeft: "Obs Left", obsRight: "Obs Right", obsFront: "Obs Ahead!",
+            opponents: "Cars", dist: "Dist", km: "KM", prepare: "Rank 1 is Speed. Rank 2 is Pass.", 
+            boost: "Boost! +500m",
+            goal: "Goal: Top 2",
+            blindLabelOn: "Blind Eye (ON)", blindLabelOff: "Blind Eye (OFF)"
         },
         fr: {
-            dir: "ltr", rank: "Rang: ", level: "Niveau: ", start: "Démarrer", next: "Niveau Suivant", retry: "Réessayer",
-            restart: "Recommencer", loading: "Chargement...", winTitle: "🏆 Niveau Terminé!", winMsg: "Bravo! Qualifié.",
-            perfectWin: "Course Parfaite! 1ère place!",
-            loseTitle: "Course Perdue", loseMsg: "Vous avez fini rang", tryAgain: "Essayez encore!", blindOn: "Mode aveugle activé",
-            blindOff: "Mode aveugle désactivé", go: "ALLEZ!", crash: "Accident!", left: "Gauche", right: "Droite",
-            front: "Attention!", opponents: "Adversaires", dist: "Distance", km: "KM", prepare: "Rang 2 min pour Niveau 1!", boost: "Raccourci! +100m!",
-            lvl1Goal: "Obj: Top 2"
+            dir: "ltr", rank: "POS:", level: "NIV:", start: "Go", next: "Suivant", retry: "Rejouer",
+            restart: "Debut", loading: "...", winTitle: "🏆 GAGNÉ!", winMsg: "Qualifié!",
+            perfectWin: "1er! Vitesse Max!", secondWin: "2ème! Vitesse +!",
+            loseTitle: "Perdu", loseMsg: "Rang", tryAgain: "Top 2 requis.", blindOn: "Aveugle ON",
+            blindOff: "Aveugle OFF", go: "ALLEZ!", crash: "Boum!", 
+            carLeft: "Gauche", carRight: "Droite", carFront: "Devant!",
+            obsLeft: "Obs Gauche", obsRight: "Obs Droite", obsFront: "Attention!",
+            opponents: "Autos", dist: "Dist", km: "KM", prepare: "Rang 1 = Vitesse. Rang 2 = Ok.", 
+            boost: "Turbo! +500m",
+            goal: "Obj: Top 2",
+            blindLabelOn: "Mode Aveugle (ON)", blindLabelOff: "Mode Aveugle (OFF)"
         }
     };
 
@@ -201,9 +288,18 @@
         document.documentElement.dir = t.dir;
         document.documentElement.lang = lang;
         document.getElementById('btn-start').innerText = t.start;
-        document.getElementById('rank-display').innerText = t.rank + currentRank;
-        document.getElementById('level-display').innerText = t.level + currentLevel;
+        // تحديث النصوص داخل الشاشات الرقمية بمسافات
+        document.getElementById('rank-display').innerText = `${t.rank} ${currentRank}`;
+        document.getElementById('level-display').innerText = `${t.level} ${currentLevel}`;
+        updateBlindLabel();
         prepareMenu();
+    }
+
+    function updateBlindLabel() {
+        const t = translations[currentLang];
+        const label = document.getElementById('blind-label-text');
+        label.innerText = voiceGuideEnabled ? t.blindLabelOn : t.blindLabelOff;
+        label.style.color = voiceGuideEnabled ? "#00ffcc" : "#ccc";
     }
 
     // ================= إعدادات اللعبة =================
@@ -212,7 +308,10 @@
     let voiceGuideEnabled = false;
     let lastVoiceTime = 0;
 
-    let player = { speed: 0, maxSpeed: 5.0, acceleration: 0.04, brake: 0.08, x: 0, z: 0, width: 2.2 };
+    const INITIAL_BASE_SPEED = 6.34; 
+    let currentBaseSpeed = INITIAL_BASE_SPEED; 
+
+    let player = { speed: 0, maxSpeed: INITIAL_BASE_SPEED, acceleration: 0.05, brake: 0.1, x: 0, z: 0, width: 2.2 };
     
     let opponents = [];
     let obstacles = [];
@@ -240,8 +339,8 @@
             opponents: oppCount,
             distanceKm: distKm,
             roadLength: roadLen,
-            trafficMinSpeed: 3.0 + (lvl * 0.05),
-            trafficMaxSpeed: 4.5 + (lvl * 0.08), 
+            trafficMinSpeed: 4.0 + (lvl * 0.05),
+            trafficMaxSpeed: 5.5 + (lvl * 0.08), 
             obstacleCount: obstDensity,
             shortcutCount: Math.floor(distKm / 3) 
         };
@@ -312,8 +411,15 @@
         voiceGuideEnabled = !voiceGuideEnabled;
         const btn = document.getElementById('voice-toggle-btn');
         const t = translations[currentLang];
-        if(voiceGuideEnabled) { btn.classList.remove('off'); speak(t.blindOn, true); } 
-        else { btn.classList.add('off'); speak(t.blindOff, true); }
+        if(voiceGuideEnabled) { 
+            btn.classList.remove('off'); 
+            speak(t.blindOn, true); 
+        } 
+        else { 
+            btn.classList.add('off'); 
+            speak(t.blindOff, true); 
+        }
+        updateBlindLabel();
     }
 
     // ================= بناء السيارات والعوائق =================
@@ -416,22 +522,29 @@
     function setupLevelEnvironment(config) {
         while(scene.children.length > 0){ scene.remove(scene.children[0]); }
         
-        scene.add(new THREE.AmbientLight(0xffffff, 0.6));
-        const sun = new THREE.DirectionalLight(0xffffff, 0.8);
-        sun.position.set(50,100,50); sun.castShadow=true; scene.add(sun);
+        // --- إعدادات البيئة النهارية ---
+        scene.add(new THREE.AmbientLight(0xffffff, 0.9)); 
+        
+        const sun = new THREE.DirectionalLight(0xffffff, 1.2);
+        sun.position.set(50, 200, 50); 
+        sun.castShadow = true; 
+        scene.add(sun);
 
         const hue = (config.level * 35) % 360;
-        const skyColor = new THREE.Color(`hsl(${hue}, 60%, 20%)`);
-        const fogColor = new THREE.Color(`hsl(${hue}, 50%, 30%)`);
+        
+        const skyColor = new THREE.Color(`hsl(${hue}, 70%, 80%)`);
+        const fogColor = new THREE.Color(`hsl(${hue}, 60%, 75%)`);
         
         scene.background = skyColor;
-        scene.fog = new THREE.Fog(fogColor, 20, 400 + (config.level * 10));
+        scene.fog = new THREE.Fog(fogColor, 20, 600 + (config.level * 10)); 
 
         levelLength = config.roadLength;
         
         const roadGeo = new THREE.PlaneGeometry(24, levelLength + 1000);
-        const roadTone = (config.level % 2 === 0) ? 0x333333 : 0x444455;
-        const roadMat = new THREE.MeshStandardMaterial({ color: roadTone, roughness: 0.8 });
+        
+        // === تعديل لون الأسفلت للأسود ===
+        const roadMat = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.9 }); 
+        
         road = new THREE.Mesh(roadGeo, roadMat);
         road.rotation.x = -Math.PI / 2;
         road.position.z = -levelLength / 2 + 100;
@@ -448,9 +561,11 @@
         finishLine.rotation.x = -Math.PI/2; finishLine.position.set(0, 0.05, -levelLength); scene.add(finishLine);
 
         player.z = 0; player.speed = 0; player.x = 0;
+        player.maxSpeed = currentBaseSpeed; 
+
         player.mesh = createPorsche(0xffffff, true); scene.add(player.mesh);
 
-        // ================= إنشاء الخصوم بألوان عشوائية =================
+        // ================= إنشاء الخصوم =================
         opponents = [];
         const lanes = [-8, -4, 0, 4, 8]; 
         
@@ -469,10 +584,11 @@
             else { mesh = createPorsche(color, false); carSpeed = config.trafficMaxSpeed; scale = 0.9; }
 
             mesh.scale.set(scale, scale, scale); mesh.position.set(lane, 0, zPos); scene.add(mesh);
-            opponents.push({ mesh: mesh, x: lane, z: zPos, speed: carSpeed, passed: false, warned: false });
+            opponents.push({ mesh: mesh, x: lane, z: zPos, speed: carSpeed, passed: false, warned: false, isObstacle: false });
         }
         currentRank = config.opponents + 1;
 
+        // ================= إنشاء العوائق =================
         obstacles = [];
         for(let i=0; i<config.obstacleCount; i++) {
             const lane = lanes[Math.floor(Math.random() * lanes.length)];
@@ -480,7 +596,7 @@
             const obsMesh = createObstacle();
             obsMesh.position.set(lane, 1, zPos);
             scene.add(obsMesh);
-            obstacles.push({ mesh: obsMesh, x: lane, z: zPos, width: 2 });
+            obstacles.push({ mesh: obsMesh, x: lane, z: zPos, width: 2, isObstacle: true, warned: false });
         }
 
         shortcuts = [];
@@ -493,8 +609,9 @@
             shortcuts.push({ mesh: boostMesh, x: lane, z: zPos, active: true });
         }
 
+        // ديكور نهاري (أعمدة وجدران جانبية)
         const decorGeo = new THREE.BoxGeometry(2, 10 + Math.random()*20, 2);
-        const decorMat = new THREE.MeshStandardMaterial({color: 0x222222});
+        const decorMat = new THREE.MeshStandardMaterial({color: 0x888888}); // لون فاتح للديكور
         for(let i=0; i<levelLength/20; i++) {
             const m = new THREE.Mesh(decorGeo, decorMat);
             m.position.set((Math.random()>0.5?1:-1) * (20 + Math.random()*20), 5, -i*20);
@@ -514,32 +631,26 @@
 
     // ================= المنطق =================
     
-    // !!! هنا كان الإصلاح الأساسي !!!
     function prepareMenu() {
         const conf = getLevelConfig(currentLevel);
         const t = translations[currentLang];
         const menuInfo = document.getElementById('menu-info');
         
-        let goalText = "";
-        if(currentLevel === 1) {
-            goalText = `<br><b style="color:#00ffcc">${t.lvl1Goal}</b>`;
-        }
-
         menuInfo.innerHTML = `
             <span style="color:#ffcc00; font-size:24px; font-weight:bold;">${t.level} ${currentLevel}</span><br><br>
             ${t.opponents}: <b style="color:#fff">${conf.opponents}</b><br>
-            ${t.dist}: <b style="color:#fff">${conf.distanceKm} ${t.km}</b>
-            ${goalText}<br>
+            ${t.dist}: <b style="color:#fff">${conf.distanceKm} ${t.km}</b><br>
+            <b style="color:#00ffcc">${t.goal}</b><br>
             <span style="font-size:14px; color:#888; display:block; margin-top:10px;">${t.prepare}</span>
         `;
         
-        // إصلاح الزر: إعادة تعيين الوظيفة لتشغيل السباق بدلاً من إعادة تحميل القائمة
         const btn = document.getElementById('btn-start');
         btn.innerText = t.start;
         btn.onclick = startRaceSequence;
 
         document.getElementById('overlay-screen').style.display = 'flex';
         document.getElementById('countdown-screen').style.display = 'none';
+        updateBlindLabel();
     }
 
     function startRaceSequence() {
@@ -578,8 +689,8 @@
         isGameRunning = true;
         boostTimer = 0;
         const t = translations[currentLang];
-        document.getElementById('level-display').innerText = t.level + currentLevel;
-        document.getElementById('rank-display').innerText = t.rank + currentRank;
+        document.getElementById('level-display').innerText = `${t.level} ${currentLevel}`;
+        document.getElementById('rank-display').innerText = `${t.rank} ${currentRank}`;
         lastAnnouncedKm = 0;
         animate();
     }
@@ -630,14 +741,19 @@
             }
         });
 
-        if (closestThreat && !closestThreat.warned && minThreatDist < 80) {
+        if (closestThreat && !closestThreat.warned && minThreatDist < 90) {
             const latDist = closestThreat.x - player.x;
+            const isObs = closestThreat.isObstacle;
+            
             if (Math.abs(latDist) < 2.5) {
-                speak(t.front, true); closestThreat.warned = true;
+                speak(isObs ? t.obsFront : t.carFront, true); 
+                closestThreat.warned = true;
             } else if (latDist > 0 && Math.abs(latDist) < 6) {
-                speak(t.right); closestThreat.warned = true;
+                speak(isObs ? t.obsRight : t.carRight); 
+                closestThreat.warned = true;
             } else if (latDist < 0 && Math.abs(latDist) < 6) {
-                speak(t.left); closestThreat.warned = true;
+                speak(isObs ? t.obsLeft : t.carLeft); 
+                closestThreat.warned = true;
             }
         }
     }
@@ -710,14 +826,14 @@
             if (!op.passed && player.z < op.z) {
                 op.passed = true; 
                 recalculateRank();
-                document.getElementById('rank-display').innerText = t.rank + currentRank;
+                document.getElementById('rank-display').innerText = `${t.rank} ${currentRank}`;
                 if(voiceGuideEnabled) speak(t.rank + currentRank, true);
             }
             if (Math.abs(player.z - op.z) < 5 && Math.abs(player.x - op.x) < 2.2) {
                 player.speed *= 0.4; player.z += 6;
                 if(voiceGuideEnabled && Date.now() - lastVoiceTime > 2000) { speak(t.crash); lastVoiceTime = Date.now(); }
                 recalculateRank();
-                document.getElementById('rank-display').innerText = t.rank + currentRank;
+                document.getElementById('rank-display').innerText = `${t.rank} ${currentRank}`;
             }
         });
 
@@ -730,13 +846,14 @@
             }
         });
 
+        // --- تعديل منطق الطريق المختصر (500 متر) ---
         shortcuts.forEach(sc => {
             if (sc.active && Math.abs(player.z - sc.z) < 5 && Math.abs(player.x - sc.x) < 2.5) {
                 sc.active = false;
-                player.z -= 100; 
+                player.z -= 500; // التقدم 500 متر بدلاً من 100
                 speak(t.boost, true);
                 recalculateRank();
-                document.getElementById('rank-display').innerText = t.rank + currentRank;
+                document.getElementById('rank-display').innerText = `${t.rank} ${currentRank}`;
                 if(voiceGuideEnabled) speak(t.rank + currentRank);
             }
         });
@@ -750,7 +867,10 @@
             if(distKm > 0 && distKm % 2 === 0 && voiceGuideEnabled) speak(distKm + " " + t.km);
         }
 
-        document.getElementById('speed-text').innerText = Math.floor(player.speed * 60);
+        // تنسيق رقم السرعة ليكون دائما 3 أرقام
+        let speedVal = Math.floor(player.speed * 60);
+        let speedStr = speedVal.toString().padStart(3, '0');
+        document.getElementById('speed-text').innerText = speedStr;
 
         if(player.z <= -levelLength) endGame();
 
@@ -768,15 +888,17 @@
         overlay.style.display = 'flex';
         
         let isWin = false;
-        let winMessage = t.winMsg;
+        let winMessage = "";
 
-        if (currentLevel === 1) {
-            if (currentRank <= 2) {
-                isWin = true;
-                if (currentRank === 1) winMessage = t.perfectWin; 
+        if (currentRank <= 2) {
+            isWin = true;
+            if (currentRank === 1) {
+                winMessage = t.perfectWin; 
+                currentBaseSpeed *= 1.40;
+            } else {
+                winMessage = t.secondWin;
+                currentBaseSpeed *= 1.20;
             }
-        } else {
-            if (currentRank === 1) isWin = true;
         }
 
         if(isWin) {
@@ -786,17 +908,20 @@
             if(currentLevel < maxLevels) {
                 currentLevel++;
                 btn.innerText = t.next; 
-                btn.onclick = prepareMenu; // هذا الزر سينقلك لقائمة الاستعداد للمرحلة التالية
-                info.innerHTML = winMessage;
+                btn.onclick = prepareMenu; 
+                info.innerHTML = `<h2 style="color:#00ffcc">${winMessage}</h2>${t.next} ${currentLevel}`;
             } else {
                 info.innerHTML = "LEGEND!"; btn.innerText = t.restart;
-                currentLevel = 1; btn.onclick = prepareMenu;
+                currentLevel = 1; 
+                currentBaseSpeed = INITIAL_BASE_SPEED; 
+                btn.onclick = prepareMenu;
             }
         } else {
             document.querySelector('h1').innerText = t.loseTitle;
             info.innerHTML = `${t.loseMsg} <b style='color:red'>${currentRank}</b><br>${t.tryAgain}`;
             speak(`${t.loseMsg} ${currentRank}`);
-            btn.innerText = t.retry; btn.onclick = startRaceSequence;
+            btn.innerText = t.retry; 
+            btn.onclick = startRaceSequence;
         }
     }
 
